@@ -1,0 +1,15 @@
+# Runs only the web app, against an API you already have running on this machine
+# (for example `docker compose up` in mini-wallet-api, or `./mvnw spring-boot:run`).
+#   docker compose up --build   ->   http://localhost:5173
+#
+# To run the API, database and web app together, use mini-wallet-api's compose file:
+#   docker compose --profile full up --build
+services:
+  web:
+    build: .
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-http://host.docker.internal:8080}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "5173:8080"
